@@ -13,11 +13,15 @@ const foreignNameservers = [
   "https://194.242.2.2/dns-query", // Mullvad(主)
   "https://194.242.2.3/dns-query" // Mullvad(备)
 ];
+const otherNameservers = [
+  "10.0.81.254",
+  "10.0.80.254"
+]
 // DNS配置
 const dnsConfig = {
   "enable": true,
   "listen": "0.0.0.0:1053",
-  "ipv6": true,
+  "ipv6": false,
   "use-system-hosts": false,
   "cache-algorithm": "arc",
   "enhanced-mode": "fake-ip",
@@ -33,14 +37,15 @@ const dnsConfig = {
     "localhost.ptlogin2.qq.com",
     "localhost.sec.qq.com",
     // 微信快速登录检测失败
-    "localhost.work.weixin.qq.com"
+    "localhost.work.weixin.qq.com",
   ],
   "default-nameserver": ["223.5.5.5", "119.29.29.29", "1.1.1.1", "8.8.8.8"],
   "nameserver": [...domesticNameservers, ...foreignNameservers],
   "proxy-server-nameserver": [...domesticNameservers, ...foreignNameservers],
   "nameserver-policy": {
     "geosite:private,cn,geolocation-cn": domesticNameservers,
-    "geosite:google,youtube,telegram,gfw,geolocation-!cn": foreignNameservers
+    "geosite:google,youtube,telegram,gfw,geolocation-!cn": foreignNameservers,
+    "+.51.nb,+.u51-inc.com": otherNameservers
   }
 };
 // 规则集通用配置
@@ -145,6 +150,7 @@ const rules = [
   "DOMAIN-SUFFIX,github.io,节点选择", // Github Pages
   "DOMAIN,v2rayse.com,节点选择", // V2rayse节点工具
   "DOMAIN-SUFFIX,wiki.metacubex.one,节点选择",
+  "DOMAIN-SUFFIX,clashcloud.org,节点选择",
   // blackmatrix7 规则集
   "RULE-SET,openai,ChatGPT",
   // Loyalsoldier 规则集
