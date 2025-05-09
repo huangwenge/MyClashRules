@@ -39,13 +39,13 @@ const dnsConfig = {
     // 微信快速登录检测失败
     "localhost.work.weixin.qq.com",
   ],
-  "default-nameserver": ["223.5.5.5", "119.29.29.29", "1.1.1.1", "8.8.8.8"],
-  "nameserver": [...domesticNameservers, ...foreignNameservers],
-  "proxy-server-nameserver": [...domesticNameservers, ...foreignNameservers],
+  // "default-nameserver": ["223.5.5.5", "119.29.29.29", "1.1.1.1", "8.8.8.8"],
+  // "nameserver": [...domesticNameservers, foreignNameservers],
+  // "proxy-server-nameserver": [...domesticNameservers, foreignNameservers],
   "nameserver-policy": {
     "geosite:private,cn,geolocation-cn": domesticNameservers,
-    "geosite:google,youtube,telegram,gfw,geolocation-!cn": foreignNameservers,
-    "+.51.nb,+.u51-inc.com": otherNameservers
+    // "geosite:google,youtube,telegram,gfw,geolocation-!cn": foreignNameservers,
+    "+.51.nb,+.u51-inc.com,+.51.env": otherNameservers
   }
 };
 // 规则集通用配置
@@ -139,7 +139,13 @@ const ruleProviders = {
     "behavior": "classical",
     "url": "https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OpenAI/OpenAI.yaml",
     "path": "./ruleset/blackmatrix7/openai.yaml"
-  }
+  },
+  "pikpak": {
+    ...ruleProviderCommon,
+    "behavior": "classical",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PikPak/PikPak.yaml",
+    "path": "./ruleset/ios_rule_script/pikpak.yaml"
+  },
 };
 // 规则
 const rules = [
@@ -151,6 +157,7 @@ const rules = [
   "DOMAIN,v2rayse.com,节点选择", // V2rayse节点工具
   "DOMAIN-SUFFIX,wiki.metacubex.one,节点选择",
   "DOMAIN-SUFFIX,clashcloud.org,节点选择",
+  "RULE-SET,pikpak,pikpak",
   // blackmatrix7 规则集
   "RULE-SET,openai,ChatGPT",
   // Loyalsoldier 规则集
@@ -260,6 +267,12 @@ function main(config) {
       "proxies": ["全局直连", "节点选择", "故障转移"],
       "include-all": true,
       "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/apple.svg"
+    },
+    {
+      ...groupBaseOption,
+      "name": "pikpak",
+      "type": "select",
+      "include-all": true
     },
     {
       ...groupBaseOption,
