@@ -67,61 +67,18 @@ rule-providers:
 # 代理组通用配置
 proxy-groups:
   # 服务策略组
-  - {name: 🚀 默认代理, type: select, proxies: [🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🌐 全部节点, 直连, ♻️ 自动选择, ♻️ 香港自动, ♻️ 日本自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 台湾自动, 🔯 香港故转, 🔯 日本故转, 🔯 狮城故转, 🔯 美国故转, 🔯 台湾故转]}
-  - {name: 📹 YouTube, type: select, proxies: [🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🌐 全部节点, 直连, ♻️ 自动选择, ♻️ 香港自动, ♻️ 日本自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 台湾自动, 🔯 美国故转, 🔯 香港故转, 🔯 日本故转, 🔯 狮城故转, 🔯 台湾故转]}
-  - {name: 🍀 Google, type: select, proxies: [🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🌐 全部节点, 直连, ♻️ 自动选择, ♻️ 香港自动, ♻️ 日本自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 台湾自动, 🔯 香港故转, 🔯 日本故转, 🔯 狮城故转, 🔯 美国故转, 🔯 台湾故转]}
-  - {name: 🤖 ChatGPT, type: select, proxies: [🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🌐 全部节点, 直连, ♻️ 自动选择, ♻️ 香港自动, ♻️ 日本自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 台湾自动, 🔯 日本故转, 🔯 狮城故转, 🔯 美国故转, 🔯 台湾故转]}
-  - {name: 👨🏿‍💻 GitHub, type: select, proxies: [🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🌐 全部节点, 直连, ♻️ 自动选择, ♻️ 香港自动, ♻️ 日本自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 台湾自动, 🔯 香港故转, 🔯 日本故转, 🔯 狮城故转, 🔯 美国故转, 🔯 台湾故转]}
-  - {name: 🐬 OneDrive, type: select, proxies: [🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🌐 全部节点, 直连, ♻️ 自动选择, ♻️ 香港自动, ♻️ 日本自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 台湾自动, 🔯 日本故转, 🔯 狮城故转, 🔯 美国故转, 🔯 台湾故转]}
-  - {name: 🪟 Microsoft, type: select, proxies: [🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🌐 全部节点, 直连, ♻️ 自动选择, ♻️ 香港自动, ♻️ 日本自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 台湾自动, 🔯 日本故转, 🔯 狮城故转, 🔯 美国故转, 🔯 台湾故转]}
-  - {name: 🎵 TikTok, type: select, proxies: [🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🌐 全部节点, 直连, ♻️ 自动选择, ♻️ 香港自动, ♻️ 日本自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 台湾自动, 🔯 日本故转, 🔯 狮城故转, 🔯 美国故转, 🔯 台湾故转]}
-  - {name: 📲 Telegram, type: select, proxies: [🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🌐 全部节点, 直连, ♻️ 自动选择, ♻️ 香港自动, ♻️ 日本自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 台湾自动, 🔯 香港故转, 🔯 日本故转, 🔯 狮城故转, 🔯 美国故转, 🔯 台湾故转]}
-  - {name: 🎥 NETFLIX, type: select, proxies: [🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🌐 全部节点, 直连, ♻️ 自动选择, ♻️ 香港自动, ♻️ 日本自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 台湾自动, 🔯 狮城故转, 🔯 香港故转, 🔯 日本故转, 🔯 美国故转, 🔯 台湾故转]}
-  - {name: 💶 PayPal, type: select, proxies: [🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🌐 全部节点, 直连, ♻️ 自动选择, ♻️ 香港自动, ♻️ 日本自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 台湾自动, 🔯 日本故转, 🔯 香港故转, 🔯 狮城故转, 🔯 美国故转, 🔯 台湾故转]}
-  - {name: 🐟 漏网之鱼, type: select, proxies: [🚀 默认代理, 🇭🇰 香港节点, 🇯🇵 日本节点, 🇸🇬 狮城节点, 🇺🇲 美国节点, 🇹🇼 台湾节点, 🌐 全部节点, 直连, ♻️ 自动选择, ♻️ 香港自动, ♻️ 日本自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 台湾自动, 🔯 香港故转, 🔯 日本故转, 🔯 狮城故转, 🔯 美国故转, 🔯 台湾故转]}
-
-  # 地区节点组
-  - {name: 🇭🇰 香港节点, type: select, include-all: true, filter: "(?i)Hong Kong|HK|香港|港"}
-  - {name: 🇯🇵 日本节点, type: select, include-all: true, filter: "(?i)Japan|JP|日本|日"}
-  - {name: 🇸🇬 狮城节点, type: select, include-all: true, filter: "(?i)Singapore|SG|新加坡|狮城|坡"}
-  - {name: 🇺🇲 美国节点, type: select, include-all: true, filter: "(?i)United States|US|美国|美"}
-  - {name: 🇹🇼 台湾节点, type: select, include-all: true, filter: "(?i)Taiwan|TW|台湾|台"}
-  - {name: 🇰🇷 韩国节点, type: select, include-all: true, filter: "(?i)Korea|KR|韩国|韩"}
-  - {name: 🇨🇦 加拿大节点, type: select, include-all: true, filter: "(?i)Canada|CA|加拿大|加"}
-  - {name: 🇬🇧 英国节点, type: select, include-all: true, filter: "(?i)England|UK|英国|英"}
-  - {name: 🇩🇪 德国节点, type: select, include-all: true, filter: "(?i)Germany|DE|德国|德"}
-  - {name: 🇮🇳 印度节点, type: select, include-all: true, filter: "(?i)India|IN|印度|印"}
-  - {name: 🇷🇺 俄罗斯节点, type: select, include-all: true, filter: "(?i)Russia|RU|俄罗斯|俄"}
-
-  # 故障转移组
-  - {name: 🔯 香港故转, type: fallback, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Hong Kong|HK|香港|港"}
-  - {name: 🔯 日本故转, type: fallback, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Japan|JP|日本|日"}
-  - {name: 🔯 狮城故转, type: fallback, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Singapore|SG|新加坡|狮城|坡"}
-  - {name: 🔯 美国故转, type: fallback, include-all: true, tolerance: 20, interval: 300, filter: "(?i)United States|US|美国|美"}
-  - {name: 🔯 台湾故转, type: fallback, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Taiwan|TW|台湾|台"}
-  - {name: 🔯 韩国故转, type: fallback, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Korea|KR|韩国|韩"}
-  - {name: 🔯 加拿大故转, type: fallback, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Canada|CA|加拿大|加"}
-  - {name: 🔯 英国故转, type: fallback, include-all: true, tolerance: 20, interval: 300, filter: "(?i)England|UK|英国|英"}
-  - {name: 🔯 德国故转, type: fallback, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Germany|DE|德国|德"}
-  - {name: 🔯 印度故转, type: fallback, include-all: true, tolerance: 20, interval: 300, filter: "(?i)India|IN|印度|印"}
-  - {name: 🔯 俄罗斯故转, type: fallback, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Russia|RU|俄罗斯|俄"}
-
-  # URL测试组
-  - {name: ♻️ 香港自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Hong Kong|HK|香港|港"}
-  - {name: ♻️ 日本自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Japan|JP|日本|日"}
-  - {name: ♻️ 狮城自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Singapore|SG|新加坡|狮城|坡"}
-  - {name: ♻️ 美国自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?i)United States|US|美国|美"}
-  - {name: ♻️ 台湾自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Taiwan|TW|台湾|台"}
-  - {name: ♻️ 韩国自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Korea|KR|韩国|韩"}
-  - {name: ♻️ 加拿大自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Canada|CA|加拿大|加"}
-  - {name: ♻️ 英国自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?i)England|UK|英国|英"}
-  - {name: ♻️ 德国自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Germany|DE|德国|德"}
-  - {name: ♻️ 印度自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?i)India|IN|印度|印"}
-  - {name: ♻️ 俄罗斯自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?i)Russia|RU|俄罗斯|俄"}
-  - {name: ♻️ 自动选择, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "^((?!(直连)).)*$"}
-
-  # 全部节点
-  - {name: 🌐 全部节点, type: select, include-all: true}
+  - {name: 🚀 默认代理, type: select, proxies: [直连], include-all: true}
+  - {name: 📹 YouTube, type: select, proxies: [直连], include-all: true}
+  - {name: 🍀 Google, type: select, proxies: [直连], include-all: true}
+  - {name: 🤖 ChatGPT, type: select, proxies: [直连], include-all: true}
+  - {name: 👨🏿‍💻 GitHub, type: select, proxies: [直连], include-all: true}
+  - {name: 🐬 OneDrive, type: select, proxies: [直连], include-all: true}
+  - {name: 🪟 Microsoft, type: select, proxies: [直连], include-all: true}
+  - {name: 🎵 TikTok, type: select, proxies: [直连], include-all: true}
+  - {name: 📲 Telegram, type: select, proxies: [直连], include-all: true}
+  - {name: 🎥 NETFLIX, type: select, proxies: [直连], include-all: true}
+  - {name: 💶 PayPal, type: select, proxies: [直连], include-all: true}
+  - {name: 🐟 漏网之鱼, type: select, proxies: [🚀 默认代理, 直连], include-all: true}
 
 # 路由规则
 rules:
