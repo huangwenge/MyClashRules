@@ -13,9 +13,9 @@ log-level: warning
 global-client-fingerprint: chrome
 keep-alive-idle: 600
 keep-alive-interval: 15
-# profile:
-#   store-selected: true
-#   store-fake-ip: true
+profile:
+  store-selected: true
+  store-fake-ip: true
 
 # 为防止使用插件朋友遇到面板问题，我注释掉了此模块。
 #external-controller: 0.0.0.0:9090
@@ -161,6 +161,7 @@ rules:
   - DOMAIN-SUFFIX,qichiyu.com,🚀 默认代理
   - RULE-SET,proxylite,🚀 默认代理
   - RULE-SET,ai,🤖 ChatGPT
+  - RULE-SET,openai,🤖 ChatGPT
   - RULE-SET,github_domain,👨🏿‍💻 GitHub
   - RULE-SET,youtube_domain,📹 YouTube
   - RULE-SET,google_domain,🍀 Google
@@ -185,6 +186,13 @@ rules:
 rule-anchor:
   ip: &ip { type: http, interval: 86400, behavior: ipcidr, format: mrs }
   domain: &domain { type: http, interval: 86400, behavior: domain, format: mrs }
+  domain-yaml:
+    &domain-yaml {
+      type: http,
+      interval: 86400,
+      behavior: classical,
+      format: yaml,
+    }
   class:
     &class { type: http, interval: 86400, behavior: classical, format: text }
 rule-providers:
@@ -207,6 +215,11 @@ rule-providers:
     {
       <<: *domain,
       url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs",
+    }
+  openai:
+    {
+      <<: *domain-yaml,
+      url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OpenAI/OpenAI.yaml",
     }
   youtube_domain:
     {
