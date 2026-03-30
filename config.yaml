@@ -96,7 +96,7 @@ proxy-groups:
       name: 🍀 Google,
       type: select,
       include-all: true,
-      proxies: [🚀 默认代理, DIRECT],
+      proxies: [🚀 默认代理,🤖 ChatGPT, DIRECT],
     }
   - {
       name: 🤖 ChatGPT,
