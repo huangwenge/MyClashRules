@@ -153,9 +153,8 @@ proxy-groups:
       name: 🐟 漏网之鱼,
       type: select,
       include-all: true,
-      proxies: [🚀 默认代理, 🌐 全部节点, DIRECT],
+      proxies: [🚀 默认代理, DIRECT],
     }
-  - { name: 🌐 全部节点, type: select, include-all: true }
 
 # 规则匹配
 rules:
