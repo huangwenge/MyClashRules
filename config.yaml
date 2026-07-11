@@ -114,12 +114,6 @@ proxy-groups:
       proxies: [🚀 默认代理, DIRECT],
     }
   - {
-      name: 🐬 OneDrive,
-      type: select,
-      include-all: true,
-      proxies: [🚀 默认代理, DIRECT],
-    }
-  - {
       name: 🪟 Microsoft,
       type: select,
       include-all: true,
@@ -168,7 +162,7 @@ rules:
   - RULE-SET,github_domain,🐙 GitHub
   - RULE-SET,youtube_domain,📹 YouTube
   - RULE-SET,google_domain,🍀 Google
-  - RULE-SET,onedrive_domain,🐬 OneDrive
+  - RULE-SET,onedrive_domain,🪟 Microsoft
   - RULE-SET,microsoft_domain,🪟 Microsoft
   - RULE-SET,apple_domain,DIRECT
   - RULE-SET,tiktok_domain,🎵 TikTok
