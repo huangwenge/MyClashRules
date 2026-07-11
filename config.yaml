@@ -99,16 +99,16 @@ proxy-groups:
       name: 🍀 Google,
       type: select,
       include-all: true,
-      proxies: [🚀 默认代理,🤖 ChatGPT, DIRECT],
+      proxies: [🚀 默认代理,🤖 AI, DIRECT],
     }
   - {
-      name: 🤖 ChatGPT,
+      name: 🤖 AI,
       type: select,
       include-all: true,
       proxies: [🚀 默认代理, DIRECT],
     }
   - {
-      name: 👨🏿‍💻 GitHub,
+      name: 🐙 GitHub,
       type: select,
       include-all: true,
       proxies: [🚀 默认代理, DIRECT],
@@ -138,7 +138,7 @@ proxy-groups:
       proxies: [🚀 默认代理, DIRECT],
     }
   - {
-      name: 🎥 NETFLIX,
+      name: 🎥 Netflix,
       type: select,
       include-all: true,
       proxies: [🚀 默认代理, DIRECT],
@@ -164,9 +164,9 @@ rules:
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
   - RULE-SET,proxylite,🚀 默认代理
-  - RULE-SET,ai,🤖 ChatGPT
-  - RULE-SET,openai,🤖 ChatGPT
-  - RULE-SET,github_domain,👨🏿‍💻 GitHub
+  - RULE-SET,ai,🤖 AI
+  - RULE-SET,openai,🤖 AI
+  - RULE-SET,github_domain,🐙 GitHub
   - RULE-SET,youtube_domain,📹 YouTube
   - RULE-SET,google_domain,🍀 Google
   - RULE-SET,onedrive_domain,🐬 OneDrive
@@ -174,11 +174,11 @@ rules:
   - RULE-SET,apple_domain,DIRECT
   - RULE-SET,tiktok_domain,🎵 TikTok
   - RULE-SET,telegram_domain,📲 Telegram
-  - RULE-SET,netflix_domain,🎥 NETFLIX
+  - RULE-SET,netflix_domain,🎥 Netflix
   - RULE-SET,paypal_domain,💶 PayPal
   - RULE-SET,apple_ip,DIRECT
   - RULE-SET,google_ip,🍀 Google
-  - RULE-SET,netflix_ip,🎥 NETFLIX
+  - RULE-SET,netflix_ip,🎥 Netflix
   - RULE-SET,telegram_ip,📲 Telegram
   - RULE-SET,geolocation-!cn,🚀 默认代理
   - RULE-SET,cn_domain,DIRECT
