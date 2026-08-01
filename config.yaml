@@ -152,8 +152,8 @@ proxy-groups:
 
 # 规则匹配
 rules:
-  - DOMAIN-SUFFIX,qichiyu.com,🚀 默认代理
-  - DOMAIN-SUFFIX,figma.com,DIRECT
+  - DOMAIN-SUFFIX,sub.modelzz.cc,🚀 默认代理
+  - DOMAIN-SUFFIX,ffqla.com,🚀 默认代理
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
   - RULE-SET,ai,🤖 AI
