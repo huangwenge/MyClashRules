@@ -68,18 +68,20 @@ dns:
   default-nameserver:
     - 223.5.5.5
     - 119.29.29.29
-  # 节点域名解析
+  # 节点域名解析（IP 形式免 bootstrap，120.53.53.53 为腾讯 DNSPod）
   proxy-server-nameserver:
-    - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
+    - https://223.5.5.5/dns-query
+    - https://120.53.53.53/dns-query
   # DIRECT 流量的 DNS（respect-rules 时有用）
   direct-nameserver:
-    - https://dns.alidns.com/dns-query
+    - https://223.5.5.5/dns-query
     - 223.5.5.5
-  # 默认（含需代理域）：无污染 DNS，走规则/代理
+  # DIRECT 解析仍遵循 nameserver-policy，保证公司内网域走 10.0.x DNS
+  direct-nameserver-follow-policy: true
+  # 默认（含需代理域）：无污染 DNS，走规则/代理（IP 形式防 bootstrap 域名被污染）
   nameserver:
-    - https://dns.google/dns-query
-    - https://cloudflare-dns.com/dns-query
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
   # 国内/内网优先国内 DNS；公司域走内网 DNS
   nameserver-policy:
     "rule-set:private_domain,cn_domain":
