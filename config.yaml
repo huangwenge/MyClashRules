@@ -97,12 +97,6 @@ dns:
 proxy-groups:
   - { name: 🚀 默认代理, type: select, include-all: true, proxies: [DIRECT] }
   - {
-      name: 📹 YouTube,
-      type: select,
-      include-all: true,
-      proxies: [🚀 默认代理, DIRECT],
-    }
-  - {
       name: 🍀 Google,
       type: select,
       include-all: true,
@@ -139,13 +133,25 @@ proxy-groups:
       proxies: [🚀 默认代理, DIRECT],
     }
   - {
-      name: 🎥 Netflix,
+      name: 💶 PayPal,
       type: select,
       include-all: true,
       proxies: [🚀 默认代理, DIRECT],
     }
   - {
-      name: 💶 PayPal,
+      name: 📺 国外流媒体,
+      type: select,
+      include-all: true,
+      proxies: [🚀 默认代理, DIRECT],
+    }
+  - {
+      name: 🐦 国外社交媒体,
+      type: select,
+      include-all: true,
+      proxies: [🚀 默认代理, DIRECT],
+    }
+  - {
+      name: 🎮 国外游戏,
       type: select,
       include-all: true,
       proxies: [🚀 默认代理, DIRECT],
@@ -162,28 +168,42 @@ rules:
   - DOMAIN-SUFFIX,sub.modelzz.cc,🚀 默认代理
   - DOMAIN-SUFFIX,ffqla.com,🚀 默认代理
   - DOMAIN-SUFFIX,client.eleven.observer,🚀 默认代理
+  - DOMAIN-SUFFIX,commandcode.ai,🚀 默认代理
   # Ollama 官方服务直连（需置于 RULE-SET,ai 之前，避免被 AI 规则集命中）
   - DOMAIN-SUFFIX,ollama.com,DIRECT
   - DOMAIN-SUFFIX,ollama.ai,DIRECT
   - DOMAIN-SUFFIX,registry.ollama.ai,DIRECT
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
+  # 广告拦截（秋风规则，放在私有域名之后、服务分流之前）
+  - RULE-SET,awavenue_ads,REJECT
+  # 微软/苹果中国大陆域名直连（国内 CDN 提速，置于对应分组规则之前）
+  - RULE-SET,microsoft@cn,DIRECT
+  - RULE-SET,apple-cn,DIRECT
   - RULE-SET,ai,🤖 AI
-  - RULE-SET,openai,🤖 AI
   - RULE-SET,github_domain,🐙 GitHub
-  - RULE-SET,youtube_domain,📹 YouTube
+  - RULE-SET,youtube_domain,📺 国外流媒体
   - RULE-SET,google_domain,🍀 Google
+  # 国外游戏平台（前移：含 45 条微软系游戏域名，避免被 microsoft_domain 截胡；国服直连优先）
+  - RULE-SET,category-games@cn,DIRECT
+  - RULE-SET,category-games,🎮 国外游戏
   - RULE-SET,onedrive_domain,🪟 Microsoft
   - RULE-SET,microsoft_domain,🪟 Microsoft
   - RULE-SET,apple_domain,DIRECT
   - RULE-SET,tiktok_domain,🎵 TikTok
   - RULE-SET,telegram_domain,📲 Telegram
-  - RULE-SET,netflix_domain,🎥 Netflix
+  - RULE-SET,netflix_domain,📺 国外流媒体
   - RULE-SET,paypal_domain,💶 PayPal
-  - RULE-SET,apple_ip,DIRECT
-  - RULE-SET,google_ip,🍀 Google
-  - RULE-SET,netflix_ip,🎥 Netflix
-  - RULE-SET,telegram_ip,📲 Telegram
+  # 国外流媒体（Disney+/HBO Max/Spotify/Prime Video/Twitch）
+  - RULE-SET,disney,📺 国外流媒体
+  - RULE-SET,hbo,📺 国外流媒体
+  - RULE-SET,spotify,📺 国外流媒体
+  - RULE-SET,primevideo,📺 国外流媒体
+  - RULE-SET,twitch,📺 国外流媒体
+  # 国外社交媒体（置于 Telegram 之后，Telegram 域名已被前面规则命中）
+  - RULE-SET,category-social-media-!cn,🐦 国外社交媒体
+  - RULE-SET,apple_ip,DIRECT,no-resolve
+  - RULE-SET,telegram_ip,📲 Telegram,no-resolve
   - RULE-SET,geolocation-!cn,🚀 默认代理
   - RULE-SET,cn_domain,DIRECT
   - RULE-SET,cn_ip,DIRECT
@@ -205,15 +225,40 @@ rule-providers:
       <<: *domain,
       url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs",
     }
+  awavenue_ads:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.mrs",
+    }
   ai:
     {
       <<: *domain,
       url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs",
     }
-  openai:
+  disney:
     {
       <<: *domain,
-      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.mrs",
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.mrs",
+    }
+  hbo:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hbo.mrs",
+    }
+  spotify:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs",
+    }
+  primevideo:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo.mrs",
+    }
+  twitch:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitch.mrs",
     }
   youtube_domain:
     {
@@ -235,6 +280,11 @@ rule-providers:
       <<: *domain,
       url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs",
     }
+  category-social-media-!cn:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-social-media-!cn.mrs",
+    }
   netflix_domain:
     {
       <<: *domain,
@@ -255,15 +305,35 @@ rule-providers:
       <<: *domain,
       url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs",
     }
+  microsoft@cn:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs",
+    }
   apple_domain:
     {
       <<: *domain,
       url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs",
     }
+  apple-cn:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.mrs",
+    }
   tiktok_domain:
     {
       <<: *domain,
       url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs",
+    }
+  category-games:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games.mrs",
+    }
+  category-games@cn:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs",
     }
   geolocation-!cn:
     {
@@ -286,20 +356,10 @@ rule-providers:
       <<: *ip,
       url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs",
     }
-  google_ip:
-    {
-      <<: *ip,
-      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs",
-    }
   telegram_ip:
     {
       <<: *ip,
       url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs",
-    }
-  netflix_ip:
-    {
-      <<: *ip,
-      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs",
     }
   apple_ip:
     {
