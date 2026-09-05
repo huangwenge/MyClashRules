@@ -80,12 +80,18 @@ dns:
   direct-nameserver-follow-policy: true
   # 默认（含需代理域）：无污染 DNS，走规则/代理（IP 形式防 bootstrap 域名被污染）
   # 国内 DoH 兜底：fake-ip-filter 白名单域的真实解析依赖默认上游，纯国外 DoH 在漏网之鱼=DIRECT 时会全部超时（如 mac 更新的 mesu.apple.com）
+  # 注：fake-ip-filter 黑名单域已走 nameserver-policy 国内 DNS，此组仅兜底手动新增的过滤域/漏网之鱼切回代理时使用
   nameserver:
     - https://8.8.8.8/dns-query
     - https://1.1.1.1/dns-query
     - https://doh.pub/dns-query
   # 国内/内网优先国内 DNS；公司域走内网 DNS
+  # fake-ip-filter 黑名单域（连接检测/推送/需真实IP域）走国内 DNS：
+  # 漏网之鱼=DIRECT 时默认上游 8.8.8.8/1.1.1.1 不可达，避免全靠 doh.pub 兜底导致首访慢
   nameserver-policy:
+    "rule-set:fakeipfilter_domain":
+      - https://dns.alidns.com/dns-query
+      - 223.5.5.5
     "rule-set:private_domain,cn_domain":
       - https://dns.alidns.com/dns-query
       - 223.5.5.5
