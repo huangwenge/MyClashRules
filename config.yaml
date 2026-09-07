@@ -56,6 +56,7 @@ profile:
 dns:
   enable: true
   cache-algorithm: arc
+  prefer-h3: false
   listen: 0.0.0.0:1053
   ipv6: false
   respect-rules: true
@@ -63,11 +64,17 @@ dns:
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter-mode: blacklist
   fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "rule-set:private_domain"
     - "rule-set:fakeipfilter_domain"
-  # 仅纯 IP，用来解析 DoH 域名本身
+    - "+.51.nb"
+    - "+.u51-inc.com"
+    - "+.51.env"
+  # 仅纯 IP / DoT，用来解析 DNS 服务器域名
   default-nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
+    - tls://223.5.5.5
+    - tls://1.12.12.12
   # 节点域名解析（IP 形式免 bootstrap，120.53.53.53 为腾讯 DNSPod）
   proxy-server-nameserver:
     - https://223.5.5.5/dns-query
@@ -75,26 +82,18 @@ dns:
   # DIRECT 流量的 DNS（respect-rules 时有用）
   direct-nameserver:
     - https://223.5.5.5/dns-query
-    - 223.5.5.5
+    - tls://223.5.5.5
   # DIRECT 解析仍遵循 nameserver-policy，保证公司内网域走 10.0.x DNS
   direct-nameserver-follow-policy: true
-  # 默认（含需代理域）：无污染 DNS，走规则/代理（IP 形式防 bootstrap 域名被污染）
-  # 国内 DoH 兜底：fake-ip-filter 白名单域的真实解析依赖默认上游，纯国外 DoH 在漏网之鱼=DIRECT 时会全部超时（如 mac 更新的 mesu.apple.com）
-  # 注：fake-ip-filter 黑名单域已走 nameserver-policy 国内 DNS，此组仅兜底手动新增的过滤域/漏网之鱼切回代理时使用
+  # 仅无污染 DNS，强制走默认代理；国内 DNS 只放 nameserver-policy，避免并发抢答污染
   nameserver:
-    - https://8.8.8.8/dns-query
-    - https://1.1.1.1/dns-query
-    - https://doh.pub/dns-query
-  # 国内/内网优先国内 DNS；公司域走内网 DNS
-  # fake-ip-filter 黑名单域（连接检测/推送/需真实IP域）走国内 DNS：
-  # 漏网之鱼=DIRECT 时默认上游 8.8.8.8/1.1.1.1 不可达，避免全靠 doh.pub 兜底导致首访慢
+    - https://8.8.8.8/dns-query#🚀 默认代理
+    - https://1.1.1.1/dns-query#🚀 默认代理
+  # 国内/内网/直连域走国内 DNS；公司域走内网 DNS
   nameserver-policy:
-    "rule-set:fakeipfilter_domain":
-      - https://dns.alidns.com/dns-query
-      - 223.5.5.5
-    "rule-set:private_domain,cn_domain":
-      - https://dns.alidns.com/dns-query
-      - 223.5.5.5
+    "rule-set:fakeipfilter_domain,private_domain,cn_domain,apple-cn,microsoft@cn,apple_domain,category-games@cn":
+      - https://223.5.5.5/dns-query
+      - tls://223.5.5.5
     "+.51.nb,+.u51-inc.com,+.51.env":
       - 10.0.81.254
       - 10.0.80.254
@@ -214,7 +213,7 @@ rules:
   - RULE-SET,telegram_ip,📲 Telegram,no-resolve
   - RULE-SET,geolocation-!cn,🚀 默认代理
   - RULE-SET,cn_domain,DIRECT
-  - RULE-SET,cn_ip,DIRECT
+  - RULE-SET,cn_ip,DIRECT,no-resolve
   - MATCH,🐟 漏网之鱼
 
 # 规则集
