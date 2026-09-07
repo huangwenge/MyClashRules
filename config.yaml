@@ -91,7 +91,7 @@ dns:
     - https://1.1.1.1/dns-query#🚀 默认代理
   # 国内/内网/直连域走国内 DNS；公司域走内网 DNS
   nameserver-policy:
-    "rule-set:fakeipfilter_domain,private_domain,cn_domain,apple-cn,microsoft@cn,apple_domain,category-games@cn":
+    "rule-set:fakeipfilter_domain,private_domain,cn_domain,apple-cn,microsoft@cn,category-games@cn":
       - https://223.5.5.5/dns-query
       - tls://223.5.5.5
     "+.51.nb,+.u51-inc.com,+.51.env":
@@ -123,6 +123,12 @@ proxy-groups:
     }
   - {
       name: 🪟 Microsoft,
+      type: select,
+      include-all: true,
+      proxies: [DIRECT, 🚀 默认代理],
+    }
+  - {
+      name: 🍎 苹果服务,
       type: select,
       include-all: true,
       proxies: [DIRECT, 🚀 默认代理],
@@ -196,7 +202,7 @@ rules:
   - RULE-SET,category-games,🎮 国外游戏
   - RULE-SET,onedrive_domain,🪟 Microsoft
   - RULE-SET,microsoft_domain,🪟 Microsoft
-  - RULE-SET,apple_domain,DIRECT
+  - RULE-SET,apple_domain,🍎 苹果服务
   - RULE-SET,tiktok_domain,🎵 TikTok
   - RULE-SET,telegram_domain,📲 Telegram
   - RULE-SET,netflix_domain,📺 国外流媒体
@@ -209,7 +215,7 @@ rules:
   - RULE-SET,twitch,📺 国外流媒体
   # 国外社交媒体（置于 Telegram 之后，Telegram 域名已被前面规则命中）
   - RULE-SET,category-social-media-!cn,🐦 国外社交媒体
-  - RULE-SET,apple_ip,DIRECT,no-resolve
+  - RULE-SET,apple_ip,🍎 苹果服务,no-resolve
   - RULE-SET,telegram_ip,📲 Telegram,no-resolve
   - RULE-SET,geolocation-!cn,🚀 默认代理
   - RULE-SET,cn_domain,DIRECT
