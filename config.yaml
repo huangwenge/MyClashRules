@@ -177,7 +177,7 @@ proxy-groups:
       name: 🐟 漏网之鱼,
       type: select,
       include-all: true,
-      proxies: [🚀 默认代理, DIRECT],
+      proxies: [DIRECT, 🚀 默认代理],
     }
 
 # 规则匹配
