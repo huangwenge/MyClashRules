@@ -201,7 +201,7 @@ rules:
   - DOMAIN-SUFFIX,sub.modelzz.cc,🚀 默认代理
   - DOMAIN-SUFFIX,ffqla.com,🚀 默认代理
   - DOMAIN-SUFFIX,client.eleven.observer,🚀 默认代理
-  - DOMAIN-SUFFIX,commandcode.ai,🚀 默认代理
+  - DOMAIN-SUFFIX,commandcode.ai,🤖 AI
   # Ollama 官方服务直连（需置于 RULE-SET,ai 之前，避免被 AI 规则集命中）
   - DOMAIN-SUFFIX,ollama.com,DIRECT
   - DOMAIN-SUFFIX,ollama.ai,DIRECT
