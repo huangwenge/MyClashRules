@@ -126,13 +126,6 @@ proxy-groups:
       proxies: [🚀 默认代理, DIRECT],
     }
   - {
-      name: 🐙 GitHub,
-      type: select,
-      include-all: true,
-      exclude-filter: "(?i)(剩余|到期|过期|流量|官网|套餐|重置)",
-      proxies: [🚀 默认代理, DIRECT],
-    }
-  - {
       name: 🪟 Microsoft,
       type: select,
       include-all: true,
@@ -214,7 +207,6 @@ rules:
   - RULE-SET,microsoft@cn,DIRECT
   - RULE-SET,apple-cn,DIRECT
   - RULE-SET,ai,🤖 AI
-  - RULE-SET,github_domain,🐙 GitHub
   - RULE-SET,youtube_domain,📺 国外流媒体
   - RULE-SET,google_domain,🍀 Google
   # 国外游戏平台（前移：含 45 条微软系游戏域名，避免被 microsoft_domain 截胡；国服直连优先）
@@ -302,11 +294,6 @@ rule-providers:
     {
       <<: *domain,
       url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs",
-    }
-  github_domain:
-    {
-      <<: *domain,
-      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs",
     }
   telegram_domain:
     {
