@@ -201,6 +201,8 @@ proxy-groups:
 rules:
   - DOMAIN-SUFFIX,client.eleven.observer,🚀 默认代理
   - DOMAIN-SUFFIX,commandcode.ai,🤖 AI
+  # OpenCode（Zen/Go API 与官网，走 AI 策略组）
+  - DOMAIN-SUFFIX,opencode.ai,🤖 AI
   # Ollama 官方服务直连（需置于 RULE-SET,ai 之前，避免被 AI 规则集命中）
   - DOMAIN-SUFFIX,ollama.com,DIRECT
   - DOMAIN-SUFFIX,ollama.ai,DIRECT

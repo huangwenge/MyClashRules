@@ -120,6 +120,8 @@ proxy-groups:
 rules:
   - DOMAIN-SUFFIX,client.eleven.observer,🚀 默认代理
   - DOMAIN-SUFFIX,commandcode.ai,🤖 AI
+  # OpenCode（Zen/Go API 与官网，走 AI 策略组）
+  - DOMAIN-SUFFIX,opencode.ai,🤖 AI
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
   # 广告拦截（秋风规则，放在私有域名之后、服务分流之前；成人内容走默认代理）
