@@ -122,6 +122,10 @@ rules:
   - DOMAIN-SUFFIX,commandcode.ai,🤖 AI
   # OpenCode（Zen/Go API 与官网，走 AI 策略组）
   - DOMAIN-SUFFIX,opencode.ai,🤖 AI
+  # Ollama 官方服务直连（需置于 RULE-SET,ai 之前，避免被 AI 规则集命中）
+  - DOMAIN-SUFFIX,ollama.com,DIRECT
+  - DOMAIN-SUFFIX,ollama.ai,DIRECT
+  - DOMAIN-SUFFIX,registry.ollama.ai,DIRECT
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
   # 广告拦截（秋风规则，放在私有域名之后、服务分流之前；成人内容走默认代理）
