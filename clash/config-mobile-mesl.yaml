@@ -70,8 +70,10 @@ dns:
     - "*.local"
     - "rule-set:private_domain"
     - "rule-set:fakeipfilter_domain"
-  # 仅纯 IP / DoT，用来解析 DNS 服务器域名（含 MESL 专用域名，需防污染）
+  # bootstrap：纯 IP，明文保证可达 + DoT 争取干净结果（并发查询取先返回）
   default-nameserver:
+    - 223.5.5.5
+    - 223.6.6.6
     - tls://223.5.5.5
     - tls://223.6.6.6
   # 节点域名解析（MESL 专用 DNS，决定连接稳定性）

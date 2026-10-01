@@ -66,11 +66,12 @@ dns:
     - "+.51.nb"
     - "+.u51-inc.com"
     - "+.51.env"
-  # 仅纯 IP / DoT，用来解析 DNS 服务器域名（223.6.6.6 为 AliDNS 备份）
+  # bootstrap：纯 IP，明文保证可达 + DoT 争取干净结果（并发查询取先返回）
   default-nameserver:
+    - 223.5.5.5
+    - 223.6.6.6
     - tls://223.5.5.5
     - tls://223.6.6.6
-    - tls://1.12.12.12
   # 节点域名解析（MESL 专用 DNS，决定连接稳定性）
   proxy-server-nameserver:
     - https://zone.rlose.com:39933/api-query
