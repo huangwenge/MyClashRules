@@ -208,6 +208,8 @@ rules:
   - DOMAIN-SUFFIX,commandcode.ai,🤖 AI
   # OpenCode（Zen/Go API 与官网，走 AI 策略组）
   - DOMAIN-SUFFIX,opencode.ai,🤖 AI
+  # OpenDesign（官网 / Cloud / 下载与更新资源，走代理）
+  - DOMAIN-SUFFIX,open-design.ai,🚀 默认代理
   # Ollama 官方服务直连（需置于 RULE-SET,ai 之前，避免被 AI 规则集命中）
   - DOMAIN-SUFFIX,ollama.com,DIRECT
   - DOMAIN-SUFFIX,ollama.ai,DIRECT
