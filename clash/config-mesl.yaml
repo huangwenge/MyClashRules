@@ -66,16 +66,19 @@ dns:
     - "+.51.nb"
     - "+.u51-inc.com"
     - "+.51.env"
+    # 节点服务器域名必须解析真实 IP（走本地 DNS 实例时不能被 fake-ip 接走）
+    - "+.911-gt3-rs.com"
+    - "+.dirvt.com"
   # bootstrap：纯 IP，明文保证可达 + DoT 争取干净结果（并发查询取先返回）
   default-nameserver:
     - 223.5.5.5
     - 223.6.6.6
+    - 119.29.29.29
     - tls://223.5.5.5
     - tls://223.6.6.6
-  # 节点域名解析（MESL 专用 DNS，决定连接稳定性）
+  # 节点域名解析：与官方一致，走本地 DNS 实例（带缓存与策略，仅依赖 IP bootstrap）
   proxy-server-nameserver:
-    - https://zone.rlose.com:39933/api-query
-    - https://radar.rlose.com/api-query
+    - udp://127.0.0.1:1053
   # DIRECT 流量的 DNS（respect-rules 时有用）
   direct-nameserver:
     - https://223.5.5.5/dns-query
