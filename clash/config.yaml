@@ -256,9 +256,11 @@ rules:
 
 # 规则集
 ## type：可选http/file/inline  behavior：可选domain/ipcidr/classical format：可选yaml/text/mrs
+# 规则集统一走「自动选择」组下载：raw.githubusercontent 直连易被污染导致拉取失败。
+# 不要换回 cdn.jsdelivr.net —— apple-cn.mrs 在该域名会持续 403，失败时只记日志、静默丢规则集。
 rule-anchor:
-  ip: &ip { type: http, interval: 86400, behavior: ipcidr, format: mrs }
-  domain: &domain { type: http, interval: 86400, behavior: domain, format: mrs }
+  ip: &ip { type: http, interval: 86400, behavior: ipcidr, format: mrs, proxy: "♻️ 自动选择" }
+  domain: &domain { type: http, interval: 86400, behavior: domain, format: mrs, proxy: "♻️ 自动选择" }
 rule-providers:
   fakeipfilter_domain:
     {
