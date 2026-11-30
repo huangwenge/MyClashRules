@@ -87,17 +87,19 @@ dns:
 
 # 出站策略
 # 业务组不 include-all，避免每个分组刷一遍全部节点。
+# 机场信息节点过滤（剩余/到期/订阅/官网等），proxy-groups 共用
+node-filter: &nodeFilter "(?i)(剩余|到期|过期|流量|官网|套餐|重置|订阅|traffic|expire|expired|subscription|reset|official|website)"
 proxy-groups:
   - name: 🚀 默认代理
     type: select
     include-all: true
-    exclude-filter: "(?i)(剩余|到期|过期|流量|官网|套餐|重置)"
+    exclude-filter: *nodeFilter
     proxies: [♻️ 自动选择, DIRECT]
   - name: ♻️ 自动选择
     type: url-test
     include-all: true
     exclude-type: direct
-    exclude-filter: "(?i)(剩余|到期|过期|流量|官网|套餐|重置)"
+    exclude-filter: *nodeFilter
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
