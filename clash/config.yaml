@@ -77,11 +77,11 @@ dns:
     - tls://223.5.5.5
   # DIRECT 解析仍遵循 nameserver-policy，保证公司内网域走 10.0.x DNS
   direct-nameserver-follow-policy: true
-  # 仅无污染 DNS，强制走默认代理；国内 DNS 只放 nameserver-policy，避免并发抢答污染
+  # 仅无污染 DNS，强制走自动选择组（url-test，不会被切成直连）；国内 DNS 只放 nameserver-policy，避免并发抢答污染
   nameserver:
-    - https://8.8.8.8/dns-query#🚀 默认代理
-    - https://8.8.4.4/dns-query#🚀 默认代理
-    - https://1.1.1.1/dns-query#🚀 默认代理
+    - https://8.8.8.8/dns-query#♻️ 自动选择
+    - https://8.8.4.4/dns-query#♻️ 自动选择
+    - https://1.1.1.1/dns-query#♻️ 自动选择
   # 公司域走内网 DNS；局域网走系统 DNS；国内域走国内 DNS
   nameserver-policy:
     "+.51.nb,+.u51-inc.com,+.51.env":
