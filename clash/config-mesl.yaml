@@ -1,7 +1,6 @@
 # MESL 专用（基于 config.yaml）
-# 节点服务器升级后，第三方客户端需使用 MESL 专用 DNS 才能稳定连接：
-#   https://zone.rlose.com:39933/api-query
-#   https://radar.rlose.com/api-query
+# DNS 的 nameserver 有意不写：继承订阅里带 token 的 MESL DoH，
+# 机场换域名/token 时无需改本文件，也不把 token 写进仓库。
 # 其余分组/规则/公司内网策略与 config.yaml 保持一致，便于 diff。
 
 # 节点信息
@@ -12,6 +11,12 @@
 mixed-port: 7890
 allow-lan: true
 bind-address: "*"
+# 共享代理，但只允许私网来源；DNS 监听已收在本机
+lan-allowed-ips:
+  - 127.0.0.1/8
+  - 192.168.0.0/16
+  - 10.0.0.0/8
+  - 172.16.0.0/12
 ipv6: false
 unified-delay: true
 tcp-concurrent: true
@@ -22,6 +27,8 @@ keep-alive-interval: 15
 profile:
   store-selected: true
   store-fake-ip: true
+# 无 GEOIP/GEOSITE 规则，不需要自动下载 geo 数据
+geo-auto-update: false
 
 # 嗅探：App 绕过系统 DNS / 直连 IP 时仍按域名分流
 sniffer:
@@ -33,7 +40,8 @@ sniffer:
     TLS: { ports: [443, 8443] }
     QUIC: { ports: [443, 8443] }
   skip-domain:
-    - Mijia Cloud
+    - "+.mi.com"
+    - "+.mijia.com"
     - "+.push.apple.com"
 
 # 入站
@@ -52,7 +60,8 @@ dns:
   enable: true
   cache-algorithm: arc
   prefer-h3: false
-  listen: 0.0.0.0:1053
+  # 只给本机 proxy-server-nameserver 用；共享代理不需要共享 DNS
+  listen: 127.0.0.1:1053
   ipv6: false
   respect-rules: true
   enhanced-mode: fake-ip
@@ -60,15 +69,103 @@ dns:
   fake-ip-filter-mode: blacklist
   fake-ip-filter:
     - "*.lan"
-    - "*.local"
+    - "*.linksys.com"
+    - "*.linksyssmartwifi.com"
+    - swscan.apple.com
+    - mesu.apple.com
+    - swquery.apple.com
+    - swdownload.apple.com
+    - swcdn.apple.com
+    - swdist.apple.com
+    - "*.msftconnecttest.com"
+    - "*.msftncsi.com"
+    - xbox.*.microsoft.com
+    - xbox.*.*.microsoft.com
+    - +.xboxlive.com
+    - time.*.com
+    - time.*.gov
+    - time.*.edu.cn
+    - time.*.apple.com
+    - time1.*.com
+    - time2.*.com
+    - time3.*.com
+    - time4.*.com
+    - time5.*.com
+    - time6.*.com
+    - time7.*.com
+    - ntp.*.com
+    - ntp.*.com
+    - ntp1.*.com
+    - ntp2.*.com
+    - ntp3.*.com
+    - ntp4.*.com
+    - ntp5.*.com
+    - ntp6.*.com
+    - ntp7.*.com
+    - "*.time.edu.cn"
+    - "*.ntp.org.cn"
+    - +.pool.ntp.org
+    - time1.cloud.tencent.com
+    - lens.l.google.com
+    - +.music.163.com
+    - +.126.net
+    - musicapi.taihe.com
+    - music.taihe.com
+    - songsearch.kugou.com
+    - trackercdn.kugou.com
+    - "*.kuwo.cn"
+    - api-jooxtt.sanook.com
+    - api.joox.com
+    - joox.com
+    - +.y.qq.com
+    - +.music.tc.qq.com
+    - aqqmusic.tc.qq.com
+    - +.stream.qqmusic.qq.com
+    - +.xiami.com
+    - +.music.migu.cn
+    - +.stun.*.*
+    - +.stun.*.*.*
+    - +.stun.*.*.*.*
+    - +.stun.*.*.*.*.*
+    - +.srv.nintendo.net
+    - "*.n.n.srv.nintendo.net"
+    - +.stun.playstation.net
+    - +.battlenet.com.cn
+    - +.wotgame.cn
+    - +.wggames.cn
+    - +.wowsgame.cn
+    - +.wargaming.net
+    - "*.square-enix.com"
+    - "*.finalfantasyxiv.com"
+    - "*.ffxiv.com"
+    - "*.ff14.sdo.com"
+    - ff.dorado.sdo.com
+    - localhost.ptlogin2.qq.com
+    - localhost.sec.qq.com
+    - proxy.golang.org
+    - +.qq.com
+    - +.baidu.com
+    - +.163.com
+    - +.126.net
+    - +.taobao.com
+    - +.jd.com
+    - +.tmall.com
+    - "*.mcdn.bilivideo.cn"
+    - +.nvidia.com
+    - +.nvidia.cn
+    - +.nvgs.nvidia.com
+    - +.nvgs.nvidia.cn
+    - shark007.net
+    - +.ts.net
+    - +.tailscale.com
+    - +.tailscale.io
+    - +.911-gt3-rs.com
+    - +.dirvt.com
     - "rule-set:private_domain"
     - "rule-set:fakeipfilter_domain"
     - "+.51.nb"
     - "+.u51-inc.com"
     - "+.51.env"
-    # 节点服务器域名必须解析真实 IP（走本地 DNS 实例时不能被 fake-ip 接走）
-    - "+.911-gt3-rs.com"
-    - "+.dirvt.com"
   # bootstrap：纯 IP，明文保证可达 + DoT 争取干净结果（并发查询取先返回）
   default-nameserver:
     - 223.5.5.5
@@ -86,10 +183,7 @@ dns:
     - tls://223.5.5.5
   # DIRECT 解析仍遵循 nameserver-policy，保证公司内网域走 10.0.x DNS
   direct-nameserver-follow-policy: true
-  # 全局解析使用 MESL 专用 DNS（官方要求，避免旧配置延迟高/卡顿/连不上）
-  nameserver:
-    - https://zone.rlose.com:39933/api-query
-    - https://radar.rlose.com/api-query
+  # nameserver 有意不写：继承订阅里带 token 的 MESL DoH
   # 公司域走内网 DNS；局域网走系统 DNS；国内域走国内 DNS
   nameserver-policy:
     "+.51.nb,+.u51-inc.com,+.51.env":
