@@ -304,9 +304,9 @@ proxy-groups:
 # 规则匹配
 rules:
   - DOMAIN-SUFFIX,client.eleven.observer,🚀 默认代理
-  - DOMAIN-SUFFIX,commandcode.ai,🤖 AI
-  # OpenCode（Zen/Go API 与官网，走 AI 策略组）
-  - DOMAIN-SUFFIX,opencode.ai,🤖 AI
+  - DOMAIN-SUFFIX,commandcode.ai,🚀 默认代理
+  # OpenCode（Zen/Go API 与官网，走默认代理）
+  - DOMAIN-SUFFIX,opencode.ai,🚀 默认代理
   # OpenDesign（官网 / Cloud / 下载与更新资源，走代理）
   - DOMAIN-SUFFIX,open-design.ai,🚀 默认代理
   # magpie（官网 / API / 更新检查，走默认代理）
