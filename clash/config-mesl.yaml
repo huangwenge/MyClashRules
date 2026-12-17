@@ -242,7 +242,7 @@ proxy-groups:
       type: select,
       include-all: true,
       exclude-filter: *nodeFilter,
-      proxies: [🤖 AI, 🚀 默认代理, DIRECT],
+      proxies: [🍀 Google, 🤖 AI, 🚀 默认代理, DIRECT],
     }
   - {
       name: 🧠 Claude,
