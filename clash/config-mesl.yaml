@@ -231,6 +231,27 @@ proxy-groups:
       proxies: [🚀 默认代理, DIRECT],
     }
   - {
+      name: 💬 ChatGPT,
+      type: select,
+      include-all: true,
+      exclude-filter: *nodeFilter,
+      proxies: [🤖 AI, 🚀 默认代理, DIRECT],
+    }
+  - {
+      name: ✨ Gemini,
+      type: select,
+      include-all: true,
+      exclude-filter: *nodeFilter,
+      proxies: [🤖 AI, 🚀 默认代理, DIRECT],
+    }
+  - {
+      name: 🧠 Claude,
+      type: select,
+      include-all: true,
+      exclude-filter: *nodeFilter,
+      proxies: [🤖 AI, 🚀 默认代理, DIRECT],
+    }
+  - {
       name: 🐙 GitHub,
       type: select,
       include-all: true,
@@ -324,6 +345,10 @@ rules:
   - RULE-SET,microsoft@cn,DIRECT
   - RULE-SET,apple-cn,DIRECT
   - RULE-SET,apple@cn,DIRECT
+  # AI 专用分流（须置于 ai、google_domain 之前，避免被通用 AI / Google 规则集截胡）
+  - RULE-SET,openai,💬 ChatGPT
+  - RULE-SET,google-gemini,✨ Gemini
+  - RULE-SET,anthropic,🧠 Claude
   - RULE-SET,ai,🤖 AI
   - RULE-SET,github_domain,🐙 GitHub
   - RULE-SET,youtube_domain,📺 国外流媒体
@@ -390,6 +415,21 @@ rule-providers:
     {
       <<: *domain,
       url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs",
+    }
+  openai:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.mrs",
+    }
+  google-gemini:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.mrs",
+    }
+  anthropic:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.mrs",
     }
   disney:
     {
