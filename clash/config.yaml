@@ -327,11 +327,15 @@ proxy-groups:
 
 # 规则匹配
 rules:
-  - DOMAIN-SUFFIX,commandcode.ai,🚀 默认代理
-  # OpenDesign（官网 / Cloud / 下载与更新资源，走代理）
-  - DOMAIN-SUFFIX,open-design.ai,🚀 默认代理
+  # CommandCode（官网 / API api.commandcode.ai，走 AI 策略组）
+  - DOMAIN-SUFFIX,commandcode.ai,🤖 AI
+  # OpenCode（Zen/Go API 与官网，走 AI 策略组）
+  - DOMAIN-SUFFIX,opencode.ai,🤖 AI
+  # OpenDesign（官网 / Cloud / 下载与更新资源，走 AI 策略组）
+  - DOMAIN-SUFFIX,open-design.ai,🤖 AI
   # OpenKodo（官网 / API api.openkodo.ai，走 AI 策略组）
   - DOMAIN-SUFFIX,openkodo.ai,🤖 AI
+  - DOMAIN-SUFFIX,openkodo.dev,🤖 AI
   # Ollama 官方服务直连（需置于 RULE-SET,ai 之前，避免被 AI 规则集命中）
   - DOMAIN-SUFFIX,ollama.com,DIRECT
   - DOMAIN-SUFFIX,ollama.ai,DIRECT
